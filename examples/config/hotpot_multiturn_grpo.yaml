@@ -1,0 +1,25 @@
+hydra:
+  searchpath:
+    - pkg://verl.trainer.config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  max_prompt_length: 4096
+  max_response_length: 4096
+  train_batch_size: 128
+  val_batch_size: 128
+  return_raw_chat: true
+  shuffle: false
+
+actor_rollout_ref:
+  hybrid_engine: true
+  rollout:
+    name: sglang
+    multi_turn:
+      enable: true
+      max_assistant_turns: 4
+      format: qwen
+

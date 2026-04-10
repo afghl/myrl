@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myrl"
+version = "0.1.0"
+description = "HotpotQA multi-turn RL baseline built on top of verl."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "datasets>=2.19",
+    "fastapi>=0.111",
+    "httpx>=0.27",
+    "hydra-core>=1.3",
+    "numpy>=1.25",
+    "pandas>=2.0",
+    "pyarrow>=16.0",
+    "pydantic>=2.5",
+    "tqdm>=4.66",
+    "transformers>=4.41,<5",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+train = [
+    "ray[default]>=2.10; sys_platform == 'linux'",
+    "sglang>=0.4; sys_platform == 'linux'",
+    "torch>=2.5",
+    "verl==0.5.0; sys_platform == 'linux'",
+    "wandb>=0.16",
+]
+retriever = [
+    "faiss-cpu==1.8.0",
+    "sentence-transformers>=3.0",
+    "torch>=2.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["myrl*"]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
